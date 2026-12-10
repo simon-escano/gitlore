@@ -21,4 +21,8 @@ export const Errors = {
     new GitloreError("INFERENCE_FAILED", 502, msg),
   validationFailure: (msg: string) =>
     new GitloreError("VALIDATION_FAILED", 422, msg),
+  githubFailure: (msg: string) =>
+    new GitloreError("GITHUB_FAILED", 502, msg),
+  configMissing: (msg: string) =>
+    new GitloreError("CONFIG_MISSING", 503, msg),
 } as const;
