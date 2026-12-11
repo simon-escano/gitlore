@@ -240,5 +240,3 @@ export async function analyzeWithGemini(
   return result.data;
 }
 
-// Keep backwards-compatible alias
-export const analyzeWithCerebras = analyzeWithGemini;

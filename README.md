@@ -179,6 +179,13 @@ pnpm deploy:api   # API only
 pnpm deploy:web   # Web only
 ```
 
+Check it after deploying:
+```bash
+curl https://gitlore-api.siteworks.uk/
+# "provider": "gemini" and "configured": { "gemini_api_key": true, "github_pat": true }
+```
+If `gemini_api_key` is false, runs fail with `CONFIG_MISSING`. If GitHub rejects `GITHUB_PAT` (expired or revoked), the API logs a warning and falls back to unauthenticated requests (60 an hour), so replace the token when you see that.
+
 ---
 
 ## 🎮 API Usage

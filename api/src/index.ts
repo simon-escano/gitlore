@@ -17,14 +17,19 @@ app.use("/*", cors({
 
 // Health check / info endpoint
 app.get("/", (c) => {
-  const model = c.env.GEMINI_MODEL ?? c.env.CEREBRAS_MODEL ?? "gemini-3.6-flash";
+  const model = c.env.GEMINI_MODEL ?? "gemini-3.6-flash";
   return c.json({
     name: "gitlore",
-    version: "1.0.0",
+    version: "1.1.0",
     status: "running",
     model,
     provider: "gemini",
     runtime: "cloudflare-workers",
+    // Which secrets are present (never their values), so a broken deploy is easy to spot.
+    configured: {
+      gemini_api_key: Boolean(c.env.GEMINI_API_KEY),
+      github_pat: Boolean(c.env.GITHUB_PAT),
+    },
   });
 });
 
