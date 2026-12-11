@@ -22,9 +22,10 @@ export function validateMermaidSyntax(
     };
   }
 
-  // Check for balanced brackets
-  const open = (trimmed.match(/[\[{(]/g) || []).length;
-  const close = (trimmed.match(/[\]})]/g) || []).length;
+  // Check for balanced brackets, ignoring any inside quoted labels
+  const unquoted = trimmed.replace(/"[^"\n]*"/g, "");
+  const open = (unquoted.match(/[\[{(]/g) || []).length;
+  const close = (unquoted.match(/[\]})]/g) || []).length;
   if (open !== close) {
     return {
       valid: false,
